@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - custom_components/scene_studio/manifest.json
+      - .github/workflows/release.yml
+  workflow_dispatch:
 
 permissions:
   contents: write
