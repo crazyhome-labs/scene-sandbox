@@ -4,7 +4,6 @@ A **blind scene editor** for Home Assistant: edit scenes without your devices re
 
 ![Demo](docs/demo.gif)
 
-<!-- TODO: record docs/demo.gif -->
 
 ## The problem
 
