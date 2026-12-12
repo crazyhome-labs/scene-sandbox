@@ -214,7 +214,8 @@ class SceneSandboxPanel extends LitElement {
             <span class="scene-ico">${this.sceneIcon(s.icon)}</span>
             <span class="grow"><b>${s.name}</b>${s.id ? nothing : html`<small>${this.tr('readonly')}</small>`}</span>
           </li>`)}
-      </ul>`;
+      </ul>
+      <p class="support muted">${this.tr('support_text')} <a data-act="support" href="https://buymeacoffee.com/crazyhomelabs" target="_blank" rel="noopener">☕ ${this.tr('support_link')}</a></p>`;
   }
 
   private sceneIcon(name?: string) {
@@ -383,6 +384,8 @@ class SceneSandboxPanel extends LitElement {
     .dirty { font-size: 12px; background: var(--warning-color, #f5a623); color: #000; border-radius: 12px; padding: 3px 10px; white-space: nowrap; }
     main { max-width: 860px; margin: 0 auto; padding: 16px; }
     h2 { font-size: 18px; margin: 0; font-weight: 500; }
+    .support { margin-top: 24px; font-size: 13px; text-align: center; }
+    .support a { color: var(--primary-color); text-decoration: none; font-weight: 500; }
     .muted { color: var(--secondary-text-color); }
     .bar { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 8px; gap: 8px; }
     .banner { position: sticky; top: 56px; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 10px 16px; background: var(--warning-color, #f5a623); color: #000; }

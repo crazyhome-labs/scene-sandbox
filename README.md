@@ -2,6 +2,8 @@
 
 A **blind scene editor** for Home Assistant: edit scenes without your devices reacting.
 
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-FFDD00?style=flat&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/crazyhomelabs)
+
 ![Demo](docs/demo.gif)
 
 

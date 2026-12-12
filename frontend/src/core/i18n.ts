@@ -63,6 +63,8 @@ export const en = {
   percentage_range: 'Percentage must be between 0 and 100',
   unknown_entity: 'Entity not found in Home Assistant',
   offline: 'offline right now',
+  support_text: 'Scene Sandbox is free. If it saved your evening,',
+  support_link: 'buy me a coffee',
   leave_confirm: 'Discard unsaved changes?',
 };
 
@@ -131,6 +133,8 @@ export const fr: Record<keyof typeof en, string> = {
   percentage_range: 'Le pourcentage doit être entre 0 et 100',
   unknown_entity: 'Entité introuvable dans Home Assistant',
   offline: 'hors ligne en ce moment',
+  support_text: 'Scene Sandbox est gratuit. S\'il vous a sauvé la soirée,',
+  support_link: 'offrez-moi un café',
   leave_confirm: 'Abandonner les modifications non enregistrées ?',
 };
 

@@ -177,4 +177,10 @@ describe('test / restore', () => {
     expect(m.$('[data-role="testing"]')).toBeNull();
     expect(m.$('.toast.error')).not.toBeNull();
   });
+  it('shows a discreet support link on the scene list', async () => {
+    const m = await mount();
+    const a = m.$('[data-act="support"]') as HTMLAnchorElement;
+    expect(a.href).toContain('buymeacoffee.com/crazyhomelabs');
+    expect(a.target).toBe('_blank');
+  });
 });
