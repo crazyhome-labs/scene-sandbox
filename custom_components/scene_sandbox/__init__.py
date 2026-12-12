@@ -1,4 +1,4 @@
-"""Scene Studio: a blind scene editor panel for Home Assistant."""
+"""Scene Sandbox: a blind scene editor panel for Home Assistant."""
 
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         webcomponent_name=PANEL_ELEMENT,
         frontend_url_path=PANEL_URL_PATH,
         module_url=f"{STATIC_URL}/{BUNDLE_NAME}?v={_version()}",
-        sidebar_title="Scene Studio",
+        sidebar_title="Scene Sandbox",
         sidebar_icon="mdi:palette-swatch",
         require_admin=True,
         embed_iframe=False,

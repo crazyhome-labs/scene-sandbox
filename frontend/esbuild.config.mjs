@@ -5,6 +5,6 @@ await build({
   format: 'esm',
   minify: true,
   target: 'es2021',
-  outfile: '../custom_components/scene_studio/www/scene-studio-panel.js',
+  outfile: '../custom_components/scene_sandbox/www/scene-sandbox-panel.js',
   legalComments: 'none',
 });

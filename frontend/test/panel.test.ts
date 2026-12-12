@@ -4,7 +4,7 @@ import { makeHass } from './fixtures';
 
 const tick = () => new Promise((r) => setTimeout(r, 0));
 async function mount(hass = makeHass()) {
-  const el: any = document.createElement('scene-studio-panel');
+  const el: any = document.createElement('scene-sandbox-panel');
   el.hass = hass;
   document.body.appendChild(el);
   await el.updateComplete;
@@ -152,12 +152,12 @@ describe('test / restore', () => {
     await setInput(m.el, m.$('.entity-row[data-entity="cover.kitchen"] [data-ctl="position"]') as HTMLInputElement, '30');
     m.$('[data-act="test"]')!.click(); await flush(m.el);
     const calls = m.hass.callService.mock.calls;
-    expect(calls[0]).toEqual(['scene', 'create', { scene_id: 'scene_studio_restore', snapshot_entities: ['light.living_room', 'cover.kitchen'] }]);
+    expect(calls[0]).toEqual(['scene', 'create', { scene_id: 'scene_sandbox_restore', snapshot_entities: ['light.living_room', 'cover.kitchen'] }]);
     expect(calls[1][1]).toBe('apply');
     expect(calls[1][2].entities['cover.kitchen'].current_position).toBe(30);
     expect(m.$('[data-role="testing"]')).not.toBeNull();
     m.$('[data-act="restore"]')!.click(); await flush(m.el);
-    expect(m.hass.callService.mock.calls[2]).toEqual(['scene', 'turn_on', { entity_id: 'scene.scene_studio_restore' }]);
+    expect(m.hass.callService.mock.calls[2]).toEqual(['scene', 'turn_on', { entity_id: 'scene.scene_sandbox_restore' }]);
     expect(m.$('[data-role="testing"]')).toBeNull();
   });
   it('keep dismisses the banner without a service call', async () => {

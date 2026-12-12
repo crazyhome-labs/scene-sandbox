@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, statSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const bundle = '../custom_components/scene_studio/www/scene-studio-panel.js';
+const bundle = '../custom_components/scene_sandbox/www/scene-sandbox-panel.js';
 
 describe('bundle', () => {
   it('exists, is a single reasonably small module', () => {
@@ -13,7 +13,7 @@ describe('bundle', () => {
   it('has no runtime CDN reference and registers the element', () => {
     const js = readFileSync(bundle, 'utf8');
     expect(js).not.toMatch(/https?:\/\/(cdn|unpkg|esm\.sh|jsdelivr)/);
-    expect(js).toContain('scene-studio-panel');
+    expect(js).toContain('scene-sandbox-panel');
   });
 });
 

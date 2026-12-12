@@ -1,5 +1,5 @@
 // Demo page for the README GIF: a fake house on the left mirrors what devices really do.
-import '../custom_components/scene_studio/www/scene-studio-panel.js';
+import '../custom_components/scene_sandbox/www/scene-sandbox-panel.js';
 const e = (id, state, a = {}) => [id, { entity_id: id, state, attributes: { friendly_name: id, ...a } }];
 const live = {
   'light.living_room': { state: 'on', brightness: 255, color_temp_kelvin: 4000 },
@@ -41,7 +41,7 @@ const hass = {
   },
   callApi: async (m, path) => { const id = path.split('/').pop(); return m === 'GET' ? structuredClone(configs[id]) : {}; },
 };
-const el = document.createElement('scene-studio-panel');
+const el = document.createElement('scene-sandbox-panel');
 el.hass = hass; el.narrow = false;
 document.getElementById('app').appendChild(el);
 paint();

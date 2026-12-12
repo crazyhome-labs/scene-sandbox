@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Scene Sandbox",
+        "description": "Ajoute le panneau Scene Sandbox à la barre latérale (administrateurs uniquement)."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Scene Sandbox est déjà configuré."
+    }
+  }
+}

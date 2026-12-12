@@ -1,7 +1,7 @@
 import type { Entries, Hass, SceneConfig, SceneListItem } from '../types';
 import { nameOf } from './entry';
 
-export const RESTORE_ID = 'scene_studio_restore';
+export const RESTORE_ID = 'scene_sandbox_restore';
 const RESTORE_ENTITY = `scene.${RESTORE_ID}`;
 
 export function listScenes(hass: Hass): SceneListItem[] {

@@ -7,7 +7,7 @@ from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from .const import DOMAIN
 
 
-class SceneStudioConfigFlow(ConfigFlow, domain=DOMAIN):
+class SceneSandboxConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle the (only) setup step."""
 
     VERSION = 1
@@ -16,5 +16,5 @@ class SceneStudioConfigFlow(ConfigFlow, domain=DOMAIN):
         if self._async_current_entries():
             return self.async_abort(reason="single_instance_allowed")
         if user_input is not None:
-            return self.async_create_entry(title="Scene Studio", data={})
+            return self.async_create_entry(title="Scene Sandbox", data={})
         return self.async_show_form(step_id="user")

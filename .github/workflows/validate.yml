@@ -36,7 +36,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
-      - run: git diff --exit-code -- ../custom_components/scene_studio/www
+      - run: git diff --exit-code -- ../custom_components/scene_sandbox/www
       - run: npm test
 
   python:

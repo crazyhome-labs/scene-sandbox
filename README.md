@@ -1,4 +1,4 @@
-# Scene Studio
+# Scene Sandbox
 
 A **blind scene editor** for Home Assistant: edit scenes without your devices reacting.
 
@@ -9,9 +9,9 @@ A **blind scene editor** for Home Assistant: edit scenes without your devices re
 
 The built-in scene editor applies states to your real devices as soon as you add one or change a value ("Live Edit"). Editing a "Good night" scene can switch off the whole house. This has been a [feature request since 2019](https://community.home-assistant.io/t/151053). Since 2024.12 you can open, rename and edit YAML without applying, but adding entities or changing their states still applies them.
 
-## What Scene Studio does
+## What Scene Sandbox does
 
-Adds an admin-only **Scene Studio** panel to the sidebar. While you edit, **nothing is sent to any device**: you only change the stored scene configuration.
+Adds an admin-only **Scene Sandbox** panel to the sidebar. While you edit, **nothing is sent to any device**: you only change the stored scene configuration.
 
 - Lists every `scene.*`; scenes created in the UI are editable, others (YAML without an `id`, integration scenes) are greyed out as read-only.
 - Create, rename, set icon, delete (with confirmation).
@@ -27,13 +27,13 @@ The only service calls the panel ever makes are in Test and Restore (`scene.crea
 ## Install (HACS custom repository)
 
 1. HACS > three-dot menu > **Custom repositories**.
-2. Add `https://github.com/crazyhome-labs/scene-studio`, category **Integration**.
-3. Download **Scene Studio**, restart Home Assistant.
-4. Settings > Devices & services > **Add integration** > Scene Studio.
+2. Add `https://github.com/crazyhome-labs/scene-sandbox`, category **Integration**.
+3. Download **Scene Sandbox**, restart Home Assistant.
+4. Settings > Devices & services > **Add integration** > Scene Sandbox.
 
 ## Usage
 
-Open **Scene Studio** in the sidebar, pick a scene (or **New scene**), add entities, adjust values, **Save**. Use **Test** when you want to see it on real devices, then **Restore** or **Keep**.
+Open **Scene Sandbox** in the sidebar, pick a scene (or **New scene**), add entities, adjust values, **Save**. Use **Test** when you want to see it on real devices, then **Restore** or **Keep**.
 
 ## FAQ
 
@@ -41,24 +41,24 @@ Open **Scene Studio** in the sidebar, pick a scene (or **New scene**), add entit
 
 **Why is my scene greyed out?** It was not created in the UI (no `id`), so Home Assistant cannot edit it through the config API.
 
-**What does Restore restore?** The state of the scene's entities at the moment you pressed Test (stored in a temporary scene `scene.scene_studio_restore`).
+**What does Restore restore?** The state of the scene's entities at the moment you pressed Test (stored in a temporary scene `scene.scene_sandbox_restore`).
 
 **Does it work offline / use a CDN?** No external requests; the panel is a single bundled file.
 
 ## Support
 
-Scene Studio is free and MIT licensed. If it saved your evening (or your lights), you can [buy me a coffee](https://buymeacoffee.com/crazyhomelabs) ☕
+Scene Sandbox is free and MIT licensed. If it saved your evening (or your lights), you can [buy me a coffee](https://buymeacoffee.com/crazyhomelabs) ☕
 
 ## En français (court)
 
-Scene Studio est un éditeur de scènes « à l'aveugle » : pendant l'édition, rien n'est envoyé à vos appareils. Le bouton **Tester** applique la scène à la demande (après un instantané), **Restaurer** remet tout comme avant. Installation : HACS > Dépôts personnalisés > catégorie Intégration, puis ajouter l'intégration Scene Studio.
+Scene Sandbox est un éditeur de scènes « à l'aveugle » : pendant l'édition, rien n'est envoyé à vos appareils. Le bouton **Tester** applique la scène à la demande (après un instantané), **Restaurer** remet tout comme avant. Installation : HACS > Dépôts personnalisés > catégorie Intégration, puis ajouter l'intégration Scene Sandbox.
 
 ## Development
 
 ```
 cd frontend && npm install
 npm test         # Vitest + jsdom
-npm run build    # bundles into custom_components/scene_studio/www/
+npm run build    # bundles into custom_components/scene_sandbox/www/
 pip install pytest-homeassistant-custom-component home-assistant-frontend
 pytest           # from the repo root
 ```

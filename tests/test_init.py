@@ -5,7 +5,7 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.setup import async_setup_component
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.scene_studio.const import DOMAIN, PANEL_URL_PATH
+from custom_components.scene_sandbox.const import DOMAIN, PANEL_URL_PATH
 
 
 async def _setup(hass):
@@ -23,8 +23,8 @@ async def test_panel_registered_admin_only(hass):
     panel = hass.data[frontend.DATA_PANELS][PANEL_URL_PATH]
     assert panel.require_admin is True
     assert panel.sidebar_icon == "mdi:palette-swatch"
-    assert panel.sidebar_title == "Scene Studio"
-    assert panel.config["_panel_custom"]["name"] == "scene-studio-panel"
+    assert panel.sidebar_title == "Scene Sandbox"
+    assert panel.config["_panel_custom"]["name"] == "scene-sandbox-panel"
 
 
 async def test_unload_removes_panel(hass):

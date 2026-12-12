@@ -24,7 +24,7 @@ async function shoot(width, height, name, theme) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.goto(`${base}?theme=${theme}`);
-  const q = (s) => page.locator(`scene-studio-panel >> ${s}`);
+  const q = (s) => page.locator(`scene-sandbox-panel >> ${s}`);
   await q('.scene-row').first().waitFor();
   await q('.scene-row[data-entity="scene.good_night"]').click();
   await q('.entity-row').first().waitFor();

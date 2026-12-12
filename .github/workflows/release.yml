@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - custom_components/scene_studio/manifest.json
+      - custom_components/scene_sandbox/manifest.json
       - .github/workflows/release.yml
   workflow_dispatch:
 
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Read version
         id: v
-        run: echo "version=$(jq -r .version custom_components/scene_studio/manifest.json)" >> "$GITHUB_OUTPUT"
+        run: echo "version=$(jq -r .version custom_components/scene_sandbox/manifest.json)" >> "$GITHUB_OUTPUT"
       - name: Create release if the tag does not exist
         env:
           GH_TOKEN: ${{ github.token }}

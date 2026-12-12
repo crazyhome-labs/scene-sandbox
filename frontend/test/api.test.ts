@@ -10,8 +10,8 @@ describe('api', () => {
   });
   it('hides the temporary restore scene', () => {
     const h = makeHass();
-    h.states['scene.scene_studio_restore'] = { entity_id: 'scene.scene_studio_restore', state: 'unknown', attributes: { friendly_name: 'x' } };
-    expect(listScenes(h).some((i) => i.entity_id === 'scene.scene_studio_restore')).toBe(false);
+    h.states['scene.scene_sandbox_restore'] = { entity_id: 'scene.scene_sandbox_restore', state: 'unknown', attributes: { friendly_name: 'x' } };
+    expect(listScenes(h).some((i) => i.entity_id === 'scene.scene_sandbox_restore')).toBe(false);
   });
   it('load / save / delete use the config endpoints', async () => {
     const h = makeHass();
@@ -33,7 +33,7 @@ describe('api', () => {
     ]);
     h.callService.mockClear();
     await restoreScene(h);
-    expect(h.callService.mock.calls).toEqual([['scene', 'turn_on', { entity_id: 'scene.scene_studio_restore' }]]);
+    expect(h.callService.mock.calls).toEqual([['scene', 'turn_on', { entity_id: 'scene.scene_sandbox_restore' }]]);
   });
   it('test does not apply when the snapshot fails', async () => {
     const h = makeHass();

@@ -1,0 +1,21 @@
+{
+  "domain": "scene_sandbox",
+  "name": "Scene Sandbox",
+  "after_dependencies": [
+    "scene"
+  ],
+  "codeowners": [
+    "@crazyhome-labs"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "http",
+    "frontend",
+    "panel_custom"
+  ],
+  "documentation": "https://github.com/crazyhome-labs/scene-sandbox",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/crazyhome-labs/scene-sandbox/issues",
+  "version": "0.2.0"
+}

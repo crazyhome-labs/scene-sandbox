@@ -12,12 +12,12 @@ const frames = '/tmp/ss-frames'; rmSync(frames, { recursive: true, force: true }
 const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 1100, height: 600 } });
 await page.goto(`http://127.0.0.1:${server.address().port}/dev/demo.html`);
-const q = (s) => page.locator(`scene-studio-panel >> ${s}`);
+const q = (s) => page.locator(`scene-sandbox-panel >> ${s}`);
 let n = 0; const shot = async (secs) => { const f = join(frames, `f${String(n++).padStart(4, '0')}.png`); await page.screenshot({ path: f }); for (let i = 1; i < Math.round(secs * 4); i++) execSync(`cp ${f} ${join(frames, `f${String(n++).padStart(4, '0')}.png`)}`); };
 const cap = (t) => page.evaluate((t) => window.caption(t), t);
 await q('.scene-row').first().waitFor();
 await cap('The built-in editor turns your devices on and off while you edit a scene.'); await shot(2.5);
-await cap('Scene Studio edits blind: open “Good night”…'); await q('.scene-row[data-entity="scene.good_night"]').click(); await q('.entity-row').first().waitFor(); await shot(1.5);
+await cap('Scene Sandbox edits blind: open “Good night”…'); await q('.scene-row[data-entity="scene.good_night"]').click(); await q('.entity-row').first().waitFor(); await shot(1.5);
 await cap('…turn everything off…');
 for (const id of ['light.living_room', 'light.hall']) { await q(`.entity-row[data-entity="${id}"] [data-value="off"]`).click(); await shot(0.75); }
 await q('.entity-row[data-entity="cover.kitchen"] [data-value="closed"]').click(); await shot(0.75);

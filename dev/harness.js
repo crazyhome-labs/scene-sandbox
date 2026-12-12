@@ -1,5 +1,5 @@
 // Local test page: mounts the built panel with a fake `hass`. No real Home Assistant involved.
-import '../custom_components/scene_studio/www/scene-studio-panel.js';
+import '../custom_components/scene_sandbox/www/scene-sandbox-panel.js';
 
 const p = new URLSearchParams(location.search);
 if (p.get('theme') === 'dark') document.documentElement.classList.add('dark');
@@ -29,7 +29,7 @@ const hass = {
   callService: async (...a) => { window.serviceCalls.push(a); },
   callApi: async (m, path) => { const id = path.split('/').pop(); if (m === 'GET') return structuredClone(configs[id]); return {}; },
 };
-const el = document.createElement('scene-studio-panel');
+const el = document.createElement('scene-sandbox-panel');
 el.hass = hass; el.narrow = innerWidth < 600;
 document.body.appendChild(el);
 window.panel = el;

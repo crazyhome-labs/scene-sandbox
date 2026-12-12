@@ -24,7 +24,7 @@ const icon = (d: string) => html`<svg viewBox="0 0 24 24" width="20" height="20"
 type Toast = { text: string; error: boolean };
 const MAX_PICKER = 200;
 
-class SceneStudioPanel extends LitElement {
+class SceneSandboxPanel extends LitElement {
   static properties = {
     hass: { attribute: false },
     narrow: { type: Boolean },
@@ -434,5 +434,5 @@ class SceneStudioPanel extends LitElement {
   `;
 }
 
-if (!customElements.get('scene-studio-panel')) customElements.define('scene-studio-panel', SceneStudioPanel);
-export { SceneStudioPanel };
+if (!customElements.get('scene-sandbox-panel')) customElements.define('scene-sandbox-panel', SceneSandboxPanel);
+export { SceneSandboxPanel };

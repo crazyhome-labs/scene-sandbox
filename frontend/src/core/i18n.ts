@@ -1,5 +1,5 @@
 export const en = {
-  title: 'Scene Studio',
+  title: 'Scene Sandbox',
   subtitle: 'Blind scene editor: nothing is sent to your devices while you edit.',
   scenes: 'Scenes',
   new_scene: 'New scene',
@@ -67,7 +67,7 @@ export const en = {
 };
 
 export const fr: Record<keyof typeof en, string> = {
-  title: 'Scene Studio',
+  title: 'Scene Sandbox',
   subtitle: 'Éditeur de scènes à l’aveugle : rien n’est envoyé à vos appareils pendant l’édition.',
   scenes: 'Scènes',
   new_scene: 'Nouvelle scène',
