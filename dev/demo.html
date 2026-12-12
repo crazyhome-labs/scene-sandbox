@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Scene Studio demo</title>
+<style>
+  :root { --primary-color:#03a9f4; --primary-background-color:#111; --card-background-color:#1c1c1c; --primary-text-color:#e1e1e1; --secondary-text-color:#9b9b9b; --divider-color:#3a3a3a; --error-color:#db4437; --warning-color:#ffa600; --text-primary-color:#fff; --app-header-background-color:#1c1c1c; }
+  body { margin:0; background:#111; font-family: Roboto, system-ui, sans-serif; color:#e1e1e1; display:grid; grid-template-columns: 300px 1fr; height:100vh; }
+  #house { background:#0b0b0d; border-right:1px solid #2a2a2a; padding:22px 18px; display:flex; flex-direction:column; gap:16px; }
+  #house h2 { margin:0 0 4px; font-size:13px; letter-spacing:2px; color:#8a8a8a; font-weight:500; }
+  .dev { display:flex; align-items:center; gap:14px; background:#161618; border-radius:14px; padding:14px; transition: all .35s; }
+  .bulb { width:46px; height:46px; border-radius:50%; background:#2a2a2a; transition: all .35s; flex:none; }
+  .dev b { display:block; font-size:15px; } .dev small { color:#8a8a8a; font-size:13px; }
+  #cap { margin-top:auto; font-size:17px; line-height:1.35; background:#1d2733; border-left:4px solid #03a9f4; padding:12px 14px; border-radius:8px; min-height:66px; }
+  #sent { font-size:13px; color:#8a8a8a; } #sent b { color:#fff; }
+  #app { overflow:hidden; }
+</style></head>
+<body><div id="house"><h2>YOUR HOUSE (LIVE)</h2>
+  <div class="dev" id="d-living"><div class="bulb"></div><div><b>Living room</b><small></small></div></div>
+  <div class="dev" id="d-hall"><div class="bulb"></div><div><b>Hall</b><small></small></div></div>
+  <div class="dev" id="d-kitchen"><div class="bulb"></div><div><b>Kitchen blind</b><small></small></div></div>
+  <div id="sent">Commands sent to devices: <b id="n">0</b></div>
+  <div id="cap"></div></div>
+<div id="app"></div>
+<script type="module" src="./demo.js"></script></body></html>

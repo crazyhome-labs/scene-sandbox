@@ -15,6 +15,7 @@ export const states: Record<string, HassEntity> = Object.fromEntries([
   e('cover.kitchen', 'open', { friendly_name: 'Kitchen blind', current_position: 80 }),
   e('climate.hall', 'heat', { friendly_name: 'Hall heating', hvac_modes: ['off', 'heat', 'auto'], min_temp: 7, max_temp: 30, temperature: 19.5, current_temperature: 20 }),
   e('sensor.outdoor_temp', '12.3', { friendly_name: 'Outdoor', unit_of_measurement: '°C' }),
+  e('input_text.door_message', 'Welcome', { friendly_name: 'Door message' }),
   e('scene.good_night', 'unknown', { friendly_name: 'Good night', id: '1700000000001' }),
   e('scene.movie', 'unknown', { friendly_name: 'Movie', id: '1700000000002', icon: 'mdi:movie' }),
   e('scene.yaml_only', 'unknown', { friendly_name: 'YAML only' }),

@@ -24,8 +24,30 @@ const NOISE = new Set([
 ]);
 
 /** Snapshot of one live state as a scene entry. Reads only; never calls a service. */
+/** Domains a scene can set. Everything else (sensors, automations, people…) is hidden from the picker. */
+export const SCENE_DOMAINS = new Set([
+  'light', 'switch', 'fan', 'cover', 'climate', 'media_player', 'lock', 'input_boolean', 'input_number',
+  'input_select', 'input_text', 'input_datetime', 'select', 'number', 'text', 'humidifier', 'water_heater',
+  'vacuum', 'valve', 'siren', 'remote', 'alarm_control_panel', 'group',
+]);
+
+/** Sensible target when the device is offline right now (a scene cannot store "unavailable"). */
+export function defaultState(entityId: string): string {
+  switch (domainOf(entityId)) {
+    case 'cover': case 'valve': return 'closed';
+    case 'lock': return 'locked';
+    case 'climate': case 'water_heater': return 'off';
+    case 'light': case 'switch': case 'fan': case 'input_boolean': case 'media_player':
+    case 'siren': case 'remote': case 'humidifier': case 'group': return 'on';
+    default: return '';
+  }
+}
+
+export const isOffline = (st: HassEntity | undefined): boolean => !st || st.state === 'unavailable' || st.state === 'unknown';
+
 export function entryFromState(st: HassEntity): Entry {
   const a = st.attributes ?? {};
+  if (isOffline(st)) return { state: defaultState(st.entity_id) };
   const out: Entry = { state: st.state };
   const pick = (k: string) => { if (a[k] !== undefined && a[k] !== null) out[k] = a[k]; };
   switch (controlKind(st.entity_id)) {
@@ -79,6 +101,12 @@ export const hexToRgb = (h: string): number[] => [1, 3, 5].map((i) => parseInt(h
 export function setEntryState(entityId: string, entry: Entry, state: string): Entry {
   const k = controlKind(entityId);
   if (state === 'off' && (k === 'light' || k === 'fan' || k === 'media_player')) return { state };
+  // A stored position wins over the state when the scene runs, so keep them consistent.
+  if (k === 'cover' && (state === 'closed' || state === 'open')) {
+    const pos = entry.current_position;
+    if (state === 'closed') return { ...entry, state, current_position: 0 };
+    return { ...entry, state, current_position: typeof pos === 'number' && pos > 0 ? pos : 100 };
+  }
   return { ...entry, state };
 }
 
@@ -149,7 +177,7 @@ export function areaOf(hass: Hass, entityId: string): string | undefined {
 export function filterEntities(hass: Hass, f: EntityFilter): HassEntity[] {
   const q = (f.query ?? '').trim().toLowerCase();
   return Object.values(hass.states)
-    .filter((s) => domainOf(s.entity_id) !== 'scene')
+    .filter((s) => SCENE_DOMAINS.has(domainOf(s.entity_id)))
     .filter((s) => !f.domain || domainOf(s.entity_id) === f.domain)
     .filter((s) => !f.area || areaOf(hass, s.entity_id) === f.area)
     .filter((s) => !q || s.entity_id.toLowerCase().includes(q) || String(s.attributes.friendly_name ?? '').toLowerCase().includes(q))

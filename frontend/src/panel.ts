@@ -5,6 +5,7 @@ import {
   controlKind, domainOf, entryFromState, entriesFromStates, filterEntities, areaOf, isDirty, validateScene, newSceneId,
   pctToBrightness, brightnessToPct, kelvinBounds, supportsColor, supportsKelvin, rgbToHex, hexToRgb, parseAttrs, stringifyAttrs,
   setEntryState, nameOf,
+  SCENE_DOMAINS, isOffline,
 } from './core/entry';
 import { listScenes, loadScene, saveScene, deleteScene, testScene, restoreScene } from './core/api';
 
@@ -259,13 +260,13 @@ class SceneStudioPanel extends LitElement {
     const p = this._picker!;
     const inScene = new Set(Object.keys(this._draft!.entities));
     const all = filterEntities(this.hass, { query: p.query, domain: p.domain, area: p.area }).filter((s) => !inScene.has(s.entity_id));
-    const domains = [...new Set(Object.keys(this.hass.states).map(domainOf))].filter((x) => x !== 'scene').sort();
+    const domains = [...new Set(Object.keys(this.hass.states).map(domainOf))].filter((x) => SCENE_DOMAINS.has(x)).sort();
     const areas = Object.entries(this.hass.areas ?? {}).sort((a, b) => a[1].name.localeCompare(b[1].name));
     const set = (c: Partial<typeof p>) => (this._picker = { ...p, ...c });
     return html`
       <div class="card picker">
         <div class="filters">
-          <input data-field="search" type="search" placeholder=${this.tr('search')} .value=${p.query} @input=${(e: Event) => set({ query: (e.target as HTMLInputElement).value })}>
+          <input data-field="search" type="search" autofocus placeholder=${this.tr('search')} .value=${p.query} @input=${(e: Event) => set({ query: (e.target as HTMLInputElement).value })}>
           <select data-field="domain" @change=${(e: Event) => set({ domain: (e.target as HTMLSelectElement).value })}>
             <option value="" ?selected=${!p.domain}>${this.tr('all_domains')}</option>
             ${domains.map((x) => html`<option value=${x} ?selected=${p.domain === x}>${x}</option>`)}
@@ -290,6 +291,12 @@ class SceneStudioPanel extends LitElement {
       </div>`;
   }
 
+  updated(changed: Map<string, unknown>) {
+    if (changed.has('_picker') && this._picker?.open && !(changed.get('_picker') as { open?: boolean } | null)?.open) {
+      (this.renderRoot.querySelector('input[data-field="search"]') as HTMLInputElement | null)?.focus();
+    }
+  }
+
   private addSelected() {
     const sel = this._picker!.selected;
     this.patch((d) => { for (const id of sel) if (!d.entities[id]) d.entities[id] = entryFromState(this.hass.states[id]); });
@@ -312,7 +319,7 @@ class SceneStudioPanel extends LitElement {
     return html`
       <div class="card entity-row" data-entity=${id}>
         <div class="row-head">
-          <span class="grow"><b>${nameOf(st, id)}</b><small>${id}${st ? '' : ` · ${this.tr('unknown_entity')}`}</small></span>
+          <span class="grow"><b>${nameOf(st, id)}</b><small>${id}${st ? (isOffline(st) ? ` · ${this.tr('offline')}` : '') : ` · ${this.tr('unknown_entity')}`}</small></span>
           <button class="icon-btn" data-act="copy" aria-label=${this.tr('copy_state')} title=${this.tr('copy_state')} ?disabled=${!st} @click=${() => this.copyState(id)}>${icon(ICON.copy)}</button>
           <button class="icon-btn" data-act="remove" aria-label=${this.tr('remove')} title=${this.tr('remove')} @click=${() => this.removeEntry(id)}>${icon(ICON.close)}</button>
         </div>
@@ -338,8 +345,8 @@ class SceneStudioPanel extends LitElement {
         ${e.state === 'on' ? this.slider('percentage', 'percentage', e.percentage ?? 100, 1, 100, '%', (v) => this.upd(id, { percentage: v })) : nothing}`;
       case 'media_player': return html`${this.seg(id, [['on', 'on'], ['off', 'off']], e.state, setState)}
         ${e.state !== 'off' ? this.slider('volume', 'volume', Math.round((e.volume_level ?? 0.5) * 100), 0, 100, '%', (v) => this.upd(id, { volume_level: v / 100 })) : nothing}`;
-      case 'cover': return html`${this.seg(id, [['open', 'open'], ['closed', 'closed']], e.state, (v) => this.upd(id, { state: v }, []))}
-        ${this.slider('position', 'position', e.current_position ?? (e.state === 'closed' ? 0 : 100), 0, 100, '%', (v) => this.upd(id, { current_position: v }))}`;
+      case 'cover': return html`${this.seg(id, [['open', 'open'], ['closed', 'closed']], e.state, setState)}
+        ${this.slider('position', 'position', e.current_position ?? (e.state === 'closed' ? 0 : 100), 0, 100, '%', (v) => this.upd(id, { current_position: v, state: v > 0 ? 'open' : 'closed' }))}`;
       case 'climate': {
         const modes: string[] = st?.attributes?.hvac_modes ?? [e.state];
         const min = st?.attributes?.min_temp ?? 7, max = st?.attributes?.max_temp ?? 35;

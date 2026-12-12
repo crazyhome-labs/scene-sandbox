@@ -1,0 +1,30 @@
+// Records docs/demo.gif from dev/demo.html. Usage: PLAYWRIGHT_DIR=/path/to/node_modules node dev/demo-gif.mjs
+import { createRequire } from 'node:module';
+import { createServer } from 'node:http';
+import { readFileSync, mkdirSync, rmSync } from 'node:fs';
+import { extname, join, resolve } from 'node:path';
+import { execSync } from 'node:child_process';
+const require = createRequire((process.env.PLAYWRIGHT_DIR ?? resolve('node_modules')) + '/');
+const { chromium } = require('playwright');
+const root = resolve(import.meta.dirname, '..');
+const server = createServer((req, res) => { try { const f = join(root, decodeURIComponent(req.url.split('?')[0])); res.setHeader('content-type', extname(f) === '.html' ? 'text/html' : 'text/javascript'); res.end(readFileSync(f)); } catch { res.statusCode = 404; res.end(); } }).listen(0);
+const frames = '/tmp/ss-frames'; rmSync(frames, { recursive: true, force: true }); mkdirSync(frames, { recursive: true });
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: 1100, height: 600 } });
+await page.goto(`http://127.0.0.1:${server.address().port}/dev/demo.html`);
+const q = (s) => page.locator(`scene-studio-panel >> ${s}`);
+let n = 0; const shot = async (secs) => { const f = join(frames, `f${String(n++).padStart(4, '0')}.png`); await page.screenshot({ path: f }); for (let i = 1; i < Math.round(secs * 4); i++) execSync(`cp ${f} ${join(frames, `f${String(n++).padStart(4, '0')}.png`)}`); };
+const cap = (t) => page.evaluate((t) => window.caption(t), t);
+await q('.scene-row').first().waitFor();
+await cap('The built-in editor turns your devices on and off while you edit a scene.'); await shot(2.5);
+await cap('Scene Studio edits blind: open “Good night”…'); await q('.scene-row[data-entity="scene.good_night"]').click(); await q('.entity-row').first().waitFor(); await shot(1.5);
+await cap('…turn everything off…');
+for (const id of ['light.living_room', 'light.hall']) { await q(`.entity-row[data-entity="${id}"] [data-value="off"]`).click(); await shot(0.75); }
+await q('.entity-row[data-entity="cover.kitchen"] [data-value="closed"]').click(); await shot(0.75);
+await cap('…and nothing moves in the house. 0 commands sent.'); await shot(2.5);
+await cap('Press Test only when YOU want to see it.'); await q('[data-act="test"]').click(); await q('[data-role="testing"]').waitFor(); await page.waitForTimeout(600); await shot(2.5);
+await cap('Restore puts every device back as it was.'); await q('[data-act="restore"]').click(); await page.waitForTimeout(600); await shot(2.5);
+await cap('Save. Done. No YAML, no surprises.'); await q('[data-act="save"]').click(); await page.waitForTimeout(300); await shot(2.5);
+await browser.close(); server.close();
+execSync(`ffmpeg -y -loglevel error -framerate 4 -i ${frames}/f%04d.png -vf "fps=4,scale=880:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=bayer" ${join(root, 'docs', 'demo.gif')}`);
+console.log('frames', n);

@@ -83,7 +83,7 @@ describe('dirty + validation', () => {
   it('newSceneId is a numeric timestamp string', () => expect(newSceneId(1700000000123)).toBe('1700000000123'));
   it('setEntryState drops attributes when turned off', () => {
     expect(setEntryState('light.x', { state: 'on', brightness: 10 }, 'off')).toEqual({ state: 'off' });
-    expect(setEntryState('cover.x', { state: 'open', current_position: 5 }, 'closed')).toEqual({ state: 'closed', current_position: 5 });
+    expect(setEntryState('cover.x', { state: 'open', current_position: 5 }, 'closed')).toEqual({ state: 'closed', current_position: 0 });
   });
 });
 
@@ -114,5 +114,29 @@ describe('i18n', () => {
   it('fr covers every en key', async () => {
     const { en, fr } = await import('../src/core/i18n');
     expect(Object.keys(fr).sort()).toEqual(Object.keys(en).sort());
+  });
+});
+
+import { entryFromState as _efs, filterEntities as _fe } from '../src/core/entry';
+describe('offline devices and picker domains', () => {
+  it('an offline light gets a usable default state, never "unavailable"', () => {
+    expect(_efs({ entity_id: 'light.desk', state: 'unavailable', attributes: {} } as any)).toEqual({ state: 'on' });
+    expect(_efs({ entity_id: 'cover.attic', state: 'unknown', attributes: {} } as any)).toEqual({ state: 'closed' });
+  });
+  it('the picker only lists domains a scene can set', () => {
+    const hass: any = { states: {
+      'light.a': { entity_id: 'light.a', state: 'on', attributes: {} },
+      'automation.b': { entity_id: 'automation.b', state: 'on', attributes: {} },
+      'sensor.c': { entity_id: 'sensor.c', state: '3', attributes: {} },
+    } };
+    expect(_fe(hass, {}).map((s: any) => s.entity_id)).toEqual(['light.a']);
+  });
+});
+
+import { setEntryState as _ses } from '../src/core/entry';
+describe('cover state and position stay consistent', () => {
+  it('closing sets position 0, opening restores a positive position', () => {
+    expect(_ses('cover.k', { state: 'open', current_position: 80 }, 'closed')).toEqual({ state: 'closed', current_position: 0 });
+    expect(_ses('cover.k', { state: 'closed', current_position: 0 }, 'open')).toEqual({ state: 'open', current_position: 100 });
   });
 });

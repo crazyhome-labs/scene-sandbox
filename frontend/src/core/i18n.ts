@@ -62,6 +62,7 @@ export const en = {
   brightness_range: 'Brightness must be between 0 and 255',
   percentage_range: 'Percentage must be between 0 and 100',
   unknown_entity: 'Entity not found in Home Assistant',
+  offline: 'offline right now',
   leave_confirm: 'Discard unsaved changes?',
 };
 
@@ -129,6 +130,7 @@ export const fr: Record<keyof typeof en, string> = {
   brightness_range: 'La luminosité doit être entre 0 et 255',
   percentage_range: 'Le pourcentage doit être entre 0 et 100',
   unknown_entity: 'Entité introuvable dans Home Assistant',
+  offline: 'hors ligne en ce moment',
   leave_confirm: 'Abandonner les modifications non enregistrées ?',
 };
 

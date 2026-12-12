@@ -111,14 +111,14 @@ describe('editing is blind', () => {
     const m = await mount();
     await openScene(m, 'scene.movie');
     m.$('[data-act="add"]')!.click(); await flush(m.el);
-    (m.$('[data-pick="sensor.outdoor_temp"]') as HTMLInputElement).click(); await flush(m.el);
+    (m.$('[data-pick="input_text.door_message"]') as HTMLInputElement).click(); await flush(m.el);
     m.$('[data-act="add-selected"]')!.click(); await flush(m.el);
-    const row = m.$('.entity-row[data-entity="sensor.outdoor_temp"]')!;
+    const row = m.$('.entity-row[data-entity="input_text.door_message"]')!;
     await setInput(m.el, row.querySelector('[data-ctl="attrs"]') as HTMLTextAreaElement, 'foo: 1');
     await setInput(m.el, row.querySelector('[data-ctl="raw-state"]') as HTMLInputElement, '99');
     m.$('[data-act="save"]')!.click(); await flush(m.el);
     const body = m.hass.callApi.mock.calls.find((c: any[]) => c[0] === 'POST')![2];
-    expect(body.entities['sensor.outdoor_temp']).toEqual({ state: '99', foo: 1 });
+    expect(body.entities['input_text.door_message']).toEqual({ state: '99', foo: 1 });
   });
 });
 
