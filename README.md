@@ -45,6 +45,10 @@ Open **Scene Studio** in the sidebar, pick a scene (or **New scene**), add entit
 
 **Does it work offline / use a CDN?** No external requests; the panel is a single bundled file.
 
+## Support
+
+Scene Studio is free and MIT licensed. If it saved your evening (or your lights), you can [buy me a coffee](https://buymeacoffee.com/crazyhomelabs) ☕
+
 ## En français (court)
 
 Scene Studio est un éditeur de scènes « à l'aveugle » : pendant l'édition, rien n'est envoyé à vos appareils. Le bouton **Tester** applique la scène à la demande (après un instantané), **Restaurer** remet tout comme avant. Installation : HACS > Dépôts personnalisés > catégorie Intégration, puis ajouter l'intégration Scene Studio.
