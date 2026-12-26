@@ -199,6 +199,19 @@ class SceneSandboxPanel extends LitElement {
 
   private renderList() {
     const scenes = listScenes(this.hass);
+    const byArea = new Map<string, SceneListItem[]>();
+    const unassigned: SceneListItem[] = [];
+    for (const scene of scenes) {
+      const id = areaOf(this.hass, scene.entity_id);
+      if (!id || !this.hass.areas?.[id]) {
+        unassigned.push(scene);
+        continue;
+      }
+      if (!byArea.has(id)) byArea.set(id, []);
+      byArea.get(id)!.push(scene);
+    }
+    const groups = Array.from(byArea, ([id, items]) => ({ name: this.hass.areas![id].name, items }))
+      .sort((a, b) => a.name.localeCompare(b.name, this.uiLang));
     return html`
       <p class="muted">${this.tr('subtitle')}</p>
       <div class="bar">
@@ -206,6 +219,17 @@ class SceneSandboxPanel extends LitElement {
         <button class="btn primary" data-act="new" @click=${() => this.create()}>${icon(ICON.plus)}<span>${this.tr('new_scene')}</span></button>
       </div>
       ${scenes.length === 0 ? html`<p class="muted">${this.tr('no_scenes')}</p>` : nothing}
+      ${groups.map(({ name, items }) => html`
+        <h3>${name}</h3>
+        ${this.renderSceneRows(items)}`)}
+      ${unassigned.length ? html`
+        ${groups.length ? html`<h3>${this.tr('no_area')}</h3>` : nothing}
+        ${this.renderSceneRows(unassigned)}` : nothing}
+      <p class="support muted">${this.tr('support_text')} <a data-act="support" href="https://buymeacoffee.com/crazyhomelabs" target="_blank" rel="noopener">☕ ${this.tr('support_link')}</a></p>`;
+  }
+
+  private renderSceneRows(scenes: SceneListItem[]) {
+    return html`
       <ul class="scenes">
         ${scenes.map((s) => html`
           <li class="scene-row ${s.id ? '' : 'readonly'}" data-entity=${s.entity_id}
@@ -214,8 +238,7 @@ class SceneSandboxPanel extends LitElement {
             <span class="scene-ico">${this.sceneIcon(s.icon)}</span>
             <span class="grow"><b>${s.name}</b>${s.id ? nothing : html`<small>${this.tr('readonly')}</small>`}</span>
           </li>`)}
-      </ul>
-      <p class="support muted">${this.tr('support_text')} <a data-act="support" href="https://buymeacoffee.com/crazyhomelabs" target="_blank" rel="noopener">☕ ${this.tr('support_link')}</a></p>`;
+      </ul>`;
   }
 
   private sceneIcon(name?: string) {
