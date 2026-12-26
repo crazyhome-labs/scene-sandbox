@@ -32,6 +32,29 @@ describe('scene list', () => {
     expect(m.hass.callApi).not.toHaveBeenCalled();
     expect(m.$('[data-role="editor"]')).toBeNull();
   });
+  it('groups same-named scenes by area and keeps unassigned scenes last', async () => {
+    const hass = makeHass({
+      areas: { west: { name: 'Office' }, east: { name: 'Bedroom' } },
+      entities: {
+        'scene.movie': { area_id: 'west' },
+        'scene.good_night': { area_id: 'east' },
+        'scene.yaml_only': { area_id: 'missing' },
+      },
+    });
+    hass.states['scene.movie'].attributes.friendly_name = 'Bright';
+    hass.states['scene.good_night'].attributes.friendly_name = 'Bright';
+    const m = await mount(hass);
+    expect(m.$$('h3, .scene-row').map((el) => el.dataset.entity ?? el.textContent)).toEqual([
+      'Bedroom', 'scene.good_night', 'Office', 'scene.movie', 'No area', 'scene.yaml_only',
+    ]);
+    await openScene(m, 'scene.movie');
+    expect(hass.callApi).toHaveBeenCalledWith('GET', 'config/scene/config/1700000000002');
+  });
+  it('keeps the flat list when no scenes have areas', async () => {
+    const m = await mount();
+    expect(m.$$('h3')).toHaveLength(0);
+    expect(m.$$('.scene-row')).toHaveLength(3);
+  });
   it('french UI from hass.locale', async () => {
     const m = await mount(makeHass({ locale: { language: 'fr' } }));
     expect(m.el.shadowRoot.textContent).toContain('lecture seule');
